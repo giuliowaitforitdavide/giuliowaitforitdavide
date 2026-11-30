@@ -2,7 +2,10 @@
 # Links are discovered automatically from every Markdown file: nothing to update here when adding new ones.
 
 # Treat rate limiting as "alive": the link exists, the server just asked us to slow down.
-accept = ["200..=299", "429"]
+# Same for 504 Gateway Timeout: GitHub's "commits?author=" pages are expensive queries that
+# occasionally time out on large repos (e.g. mia-platform/documentation), while a dead link
+# would answer 404, not 504.
+accept = ["200..=299", "429", "504"]
 
 max_retries = 3
 retry_wait_time = 5
